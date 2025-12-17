@@ -1,0 +1,13 @@
+services:
+  pandoc-server:
+    image: dwolters/pandoc-http:latex
+    restart: unless-stopped
+    ports:
+      - "8182:80"
+
+  pandoc-custom:
+    build:
+      context: ./pandoc-service
+    restart: unless-stopped
+    ports:
+      - "8183:80"
